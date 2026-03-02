@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSCS-IV-C Timetable</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --bg:       #07090f;
+    --surface:  #0e1118;
+    --card:     #13161f;
+    --border:   rgba(255,255,255,0.06);
+    --border2:  rgba(255,255,255,0.1);
+
+    --sw:   #818cf8;
+    --co:   #22d3ee;
+    --cn:   #34d399;
+    --vp:   #fb923c;
+    --mc:   #f472b6;
+    --cv:   #a78bfa;
+    --ad:   #60a5fa;
+    --lab:  #4ade80;
+
+    --sw-bg:  rgba(129,140,248,0.09);
+    --co-bg:  rgba(34,211,238,0.09);
+    --cn-bg:  rgba(52,211,153,0.09);
+    --vp-bg:  rgba(251,146,60,0.09);
+    --mc-bg:  rgba(244,114,182,0.09);
+    --cv-bg:  rgba(167,139,250,0.09);
+    --ad-bg:  rgba(96,165,250,0.09);
+    --lab-bg: rgba(74,222,128,0.07);
+
+    --text:  #f1f5f9;
+    --muted: #475569;
+    --soft:  #94a3b8;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 48px 32px;
+  }
+
+  .wrapper { max-width: 1280px; margin: 0 auto; }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 44px;
+    animation: up 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes up {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .header-left { display:flex; flex-direction:column; gap:10px; }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .live-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #818cf8;
+    box-shadow: 0 0 10px #818cf8;
+    animation: blink 2s ease infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity:1; box-shadow:0 0 10px #818cf8; }
+    50%      { opacity:0.4; box-shadow:0 0 4px #818cf8; }
+  }
+
+  .main-title {
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    line-height: 1;
+  }
+
+  .main-title .grad {
+    background: linear-gradient(135deg, #818cf8 0%, #22d3ee 50%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--soft);
+    font-weight: 400;
+  }
+
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding-top: 6px;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 99px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--soft);
+    font-weight: 500;
+  }
+  .pill-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    animation: up 0.7s cubic-bezier(0.22,1,0.36,1) 0.08s both;
+  }
+
+  .leg {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    color: var(--soft);
+    font-weight: 500;
+  }
+  .leg-stripe {
+    width: 3px; height: 14px;
+    border-radius: 99px;
+    flex-shrink: 0;
+  }
+
+  /* ── TABLE CONTAINER ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 20px;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    animation: up 0.7s cubic-bezier(0.22,1,0.36,1) 0.14s both;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1020px;
+  }
+
+  /* ── THEAD ── */
+  thead tr { border-bottom: 1px solid var(--border2); }
+
+  thead th {
+    background: var(--card);
+    padding: 14px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  thead th:first-child {
+    width: 76px;
+    border-right: 1px solid var(--border2);
+  }
+
+  /* ── TBODY ── */
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.012); }
+
+  /* Day label cell */
+  .day-cell {
+    text-align: center;
+    border-right: 1px solid var(--border2);
+    background: var(--card);
+    padding: 12px;
+  }
+  .day-big {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .day-small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 600;
+  }
+  .mo .day-big { color: var(--sw); }
+  .tu .day-big { color: var(--co); }
+  .we .day-big { color: var(--cn); }
+  .th .day-big { color: var(--vp); }
+  .fr .day-big { color: var(--mc); }
+
+  /* Regular cell */
+  .cell {
+    padding: 9px 8px;
+    vertical-align: top;
+    border-right: 1px solid var(--border);
+    min-width: 118px;
+  }
+  .cell:last-child { border-right: none; }
+
+  /* Empty cell */
+  .empty {
+    padding: 9px 8px;
+    border-right: 1px solid var(--border);
+  }
+  .empty:last-child { border-right: none; }
+  .empty-box {
+    min-height: 84px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.01);
+    border: 1px dashed rgba(255,255,255,0.04);
+  }
+
+  /* Lab multi-cell */
+  .lab-cell {
+    padding: 9px 8px;
+    vertical-align: top;
+  }
+
+  /* ── CLASS CARD ── */
+  .crd {
+    border-radius: 11px;
+    padding: 10px 11px 10px 13px;
+    border-left: 3px solid;
+    min-height: 84px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: default;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .crd:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+
+  .crd-subj {
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 3px;
+  }
+  .crd-teacher {
+    font-size: 9.5px;
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0.55;
+    line-height: 1.4;
+  }
+  .crd-room {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(0,0,0,0.3);
+    letter-spacing: 0.4px;
+  }
+
+  /* Colour variants */
+  .sw-c  { background:var(--sw-bg); border-color:var(--sw); color:#c7d2fe; }
+  .co-c  { background:var(--co-bg); border-color:var(--co); color:#cffafe; }
+  .cn-c  { background:var(--cn-bg); border-color:var(--cn); color:#d1fae5; }
+  .vp-c  { background:var(--vp-bg); border-color:var(--vp); color:#fed7aa; }
+  .mc-c  { background:var(--mc-bg); border-color:var(--mc); color:#fbcfe8; }
+  .cv-c  { background:var(--cv-bg); border-color:var(--cv); color:#ede9fe; }
+  .ad-c  { background:var(--ad-bg); border-color:var(--ad); color:#bfdbfe; }
+  .lab-c { background:var(--lab-bg); border-color:var(--lab); color:#bbf7d0; border-style:dashed; }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    animation: up 0.7s ease 0.22s both;
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="eyebrow"><div class="live-dot"></div>Air University · Islamabad Campus</div>
+      <div class="main-title">Class <span class="grad">Schedule</span></div>
+      <div class="subtitle">BSCS-IV-C &nbsp;·&nbsp; Shift-I &nbsp;·&nbsp; Semester 4 &nbsp;·&nbsp; 2025–26</div>
+    </div>
+    <div class="header-right">
+      <div class="pill"><div class="pill-dot" style="background:var(--sw)"></div>5 Core Subjects</div>
+      <div class="pill"><div class="pill-dot" style="background:var(--lab)"></div>3 Labs / Week</div>
+      <div class="pill"><div class="pill-dot" style="background:var(--co)"></div>7:45 AM – 1:45 PM</div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="leg"><div class="leg-stripe" style="background:var(--sw)"></div>Software Engineering</div>
+    <div class="leg"><div class="leg-stripe" style="background:var(--co)"></div>CO &amp; Assembly Language</div>
+    <div class="leg"><div class="leg-stripe" style="background:var(--cn)"></div>Computer Networks</div>
+    <div class="leg"><div class="leg-stripe" style="background:var(--vp)"></div>Visual Programming</div>
+    <div class="leg"><div class="leg-stripe" style="background:var(--mc)"></div>Multivariable Calculus</div>
+    <div class="leg"><div class="leg-stripe" style="background:var(--cv)"></div>Civics &amp; Community</div>
+    <div class="leg"><div class="leg-stripe" style="background:var(--lab)"></div>Lab Sessions</div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>7:45–8:25</th>
+          <th>8:25–9:05</th>
+          <th>9:05–9:45</th>
+          <th>9:45–10:25</th>
+          <th>10:25–11:05</th>
+          <th>11:05–11:45</th>
+          <th>11:45–12:25</th>
+          <th>12:25–1:05</th>
+          <th>1:05–1:45</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- MONDAY -->
+        <tr>
+          <td class="day-cell mo"><div class="day-big">Mo</div><div class="day-small">Monday</div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="cell"><div class="crd cv-c"><div><div class="crd-subj">Civics &amp; Community</div><div class="crd-teacher">Ms Saman Noor – VFM</div></div><div class="crd-room">C-201</div></div></td>
+          <td class="cell"><div class="crd sw-c"><div><div class="crd-subj">Software Engineering</div><div class="crd-teacher">Dr Maryum Nisar</div></div><div class="crd-room">C-301</div></div></td>
+          <td class="cell"><div class="crd co-c"><div><div class="crd-subj">CO &amp; Assembly Language</div><div class="crd-teacher">Ms Romana Maroof</div></div><div class="crd-room">C-302</div></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty" style="border-right:none"><div class="empty-box"></div></td>
+        </tr>
+
+        <!-- TUESDAY -->
+        <tr>
+          <td class="day-cell tu"><div class="day-big">Tu</div><div class="day-small">Tuesday</div></td>
+          <td class="cell"><div class="crd cv-c"><div><div class="crd-subj">Civics &amp; Community</div><div class="crd-teacher">Ms Saman Noor – VFM</div></div><div class="crd-room">C-303</div></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="cell"><div class="crd cn-c"><div><div class="crd-subj">Computer Networks</div><div class="crd-teacher">Ms Sara Mishal</div></div><div class="crd-room">C-303</div></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="cell"><div class="crd vp-c"><div><div class="crd-subj">Visual Programming</div><div class="crd-teacher">Mr Hafiz Obiad Ullah</div></div><div class="crd-room">C-304</div></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="lab-cell" colspan="3"><div class="crd lab-c"><div><div class="crd-subj">Visual Programming Lab</div><div class="crd-teacher">Mr Hafiz Obiad Ullah Khan</div></div><div class="crd-room">Lab 12 · C Block 2F</div></div></td>
+        </tr>
+
+        <!-- WEDNESDAY -->
+        <tr>
+          <td class="day-cell we"><div class="day-big">We</div><div class="day-small">Wednesday</div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="cell"><div class="crd mc-c"><div><div class="crd-subj">Multivariable Calculus</div><div class="crd-teacher">Ms Sumaira Nadeem – VFM</div></div><div class="crd-room">C-305</div></div></td>
+          <td class="cell"><div class="crd sw-c"><div><div class="crd-subj">Software Engineering</div><div class="crd-teacher">Dr Maryum Nisar</div></div><div class="crd-room">C-304</div></div></td>
+          <td class="cell"><div class="crd vp-c"><div><div class="crd-subj">Visual Programming</div><div class="crd-teacher">Mr Hafiz Obiad Ullah</div></div><div class="crd-room">C-206</div></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="cell"><div class="crd cn-c"><div><div class="crd-subj">Computer Networks</div><div class="crd-teacher">Ms Sara Mishal</div></div><div class="crd-room">C-206</div></div></td>
+          <td class="lab-cell" colspan="3"><div class="crd lab-c"><div><div class="crd-subj">Computer Networks Lab</div><div class="crd-teacher">Mr Muhammad Bilal</div></div><div class="crd-room">Lab 12 · C Block 2F</div></div></td>
+        </tr>
+
+        <!-- THURSDAY -->
+        <tr>
+          <td class="day-cell th"><div class="day-big">Th</div><div class="day-small">Thursday</div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="cell"><div class="crd mc-c"><div><div class="crd-subj">Multivariable Calculus</div><div class="crd-teacher">Ms Sumaira Nadeem – VFM</div></div><div class="crd-room">C-301</div></div></td>
+          <td class="cell"><div class="crd ad-c"><div><div class="crd-subj">Advisory Class</div><div class="crd-teacher">Mr Muhammad Bilal</div></div><div class="crd-room">C-301</div></div></td>
+          <td class="cell"><div class="crd co-c"><div><div class="crd-subj">CO &amp; Assembly Language</div><div class="crd-teacher">Ms Romana Maroof</div></div><div class="crd-room">C-205</div></div></td>
+          <td class="cell"><div class="crd sw-c"><div><div class="crd-subj">Software Engineering</div><div class="crd-teacher">Dr Maryum Nisar</div></div><div class="crd-room">C-306</div></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="lab-cell" colspan="3"><div class="crd lab-c"><div><div class="crd-subj">CO &amp; Assembly Language Lab</div><div class="crd-teacher">Ms Romana Maroof</div></div><div class="crd-room">Lab 12 · C Block 2F</div></div></td>
+        </tr>
+
+        <!-- FRIDAY -->
+        <tr>
+          <td class="day-cell fr"><div class="day-big">Fr</div><div class="day-small">Friday</div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="cell"><div class="crd mc-c"><div><div class="crd-subj">Multivariable Calculus</div><div class="crd-teacher">Ms Sumaira Nadeem – VFM</div></div><div class="crd-room">C-202</div></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty"><div class="empty-box"></div></td>
+          <td class="empty" style="border-right:none"><div class="empty-box"></div></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Generated: 18 Feb 2026 · aSc Timetables</span>
+    <span>BSCS-IV-C · Shift-I · Air University Islamabad</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Irshad – CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --ink: #1a1a2e;
+    --cream: #fdf6f0;
+    --rose: #c2185b;
+    --rose-light: #f48fb1;
+    --gold: #e91e8c;
+    --muted: #7b6f72;
+    --line: #e8ddd8;
+    --card: #fff9f5;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .page {
+    width: 880px;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(194,24,91,0.1), 0 4px 20px rgba(0,0,0,0.06);
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    animation: fadeIn 0.8s ease both;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  @keyframes fadeIn {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--ink);
+    color: #fff;
+    padding: 44px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(194,24,91,0.25), transparent 70%);
+    pointer-events: none;
+  }
+
+  .sidebar::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(233,30,140,0.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), #e91e8c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #fff;
+    font-weight: 900;
+    border: 3px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 32px rgba(194,24,91,0.4);
+  }
+
+  .sidebar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .sidebar-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose-light);
+    text-align: center;
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .s-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose-light);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 7px;
+    margin-bottom: 13px;
+    font-weight: 600;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 9px;
+    line-height: 1.4;
+  }
+
+  .c-icon {
+    width: 26px; height: 26px;
+    background: rgba(194,24,91,0.25);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* skill bars */
+  .skill-bar-wrap { margin-bottom: 11px; }
+  .skill-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+  }
+  .skill-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), #e91e8c);
+    border-radius: 99px;
+    animation: grow 1.2s ease 0.4s both;
+  }
+  @keyframes grow { from { width:0 !important; } }
+
+  /* clickable contact links */
+  .contact-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.2s;
+    word-break: break-all;
+    line-height: 1.4;
+  }
+  .contact-link:hover {
+    color: var(--rose-light);
+    text-decoration: underline;
+  }
+
+  /* tags */
+  .tag-list { display:flex; flex-wrap:wrap; gap:6px; }
+  .tag {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 44px 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .main-header {
+    border-bottom: 2.5px solid var(--ink);
+    padding-bottom: 18px;
+  }
+
+  .main-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1.5px;
+  }
+
+  .main-name span { color: var(--rose); }
+
+  .main-role {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .sec-label {
+    font-size: 9px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .about-text {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #444;
+  }
+
+  /* education cards */
+  .edu-grid { display:flex; flex-direction:column; gap:12px; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--rose);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .edu-school {
+    font-size: 12px;
+    color: var(--rose);
+    font-weight: 500;
+    margin: 3px 0;
+  }
+  .edu-detail { font-size: 11.5px; color: var(--muted); }
+  .edu-badge {
+    background: linear-gradient(135deg, var(--rose), #e91e8c);
+    color: #fff;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    height: fit-content;
+    white-space: nowrap;
+    align-self: start;
+  }
+
+  /* project cards */
+  .proj-grid { display:flex; flex-direction:column; gap:14px; }
+  .proj-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .proj-card:hover {
+    box-shadow: 0 6px 20px rgba(194,24,91,0.1);
+    transform: translateY(-2px);
+  }
+  .proj-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    gap: 10px;
+  }
+  .proj-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .proj-sem {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--rose);
+    background: rgba(194,24,91,0.08);
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .proj-desc {
+    font-size: 12.5px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .proj-tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .proj-tag {
+    background: var(--ink);
+    color: #e2e8f0;
+    border-radius: 4px;
+    padding: 3px 9px;
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+
+    <div class="avatar-wrap">
+      <div class="avatar">AI</div>
+      <div>
+        <div class="sidebar-name">Ayesha<br>Irshad</div>
+        <div class="sidebar-title">CS Student · Air University<br>Web &amp; Mobile App Developer</div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div style="position:relative;z-index:1">
+      <div class="s-label">Contact</div>
+      <div class="contact-item">
+        <span class="c-icon">📞</span>
+        <span>03700522326</span>
+      </div>
+      <div class="contact-item">
+        <span class="c-icon">✉</span>
+        <a href="mailto:ayeshairshad570@gmail.com" class="contact-link">ayeshairshad570@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="c-icon">📍</span>
+        <span>Wah Cantt, Punjab, Pakistan</span>
+      </div>
+      <div class="contact-item">
+        <span class="c-icon">🐙</span>
+        <a href="https://github.com/ayeshairshad24" target="_blank" class="contact-link">github.com/ayeshairshad24</a>
+      </div>
+      <div class="contact-item">
+        <span class="c-icon">🔗</span>
+        <a href="https://www.linkedin.com/in/ayesha-irshad-1698ab3a3" target="_blank" class="contact-link">linkedin.com/in/ayesha-irshad-1698ab3a3</a>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div style="position:relative;z-index:1">
+      <div class="s-label">Technical Skills</div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>C++</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>HTML &amp; CSS</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Java</span><span>70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>SQL</span><span>72%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div style="position:relative;z-index:1">
+      <div class="s-label">Tools &amp; Software</div>
+      <div class="tag-list">
+        <span class="tag">VS Code</span>
+        <span class="tag">Visual Studio</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Figma</span>
+        <span class="tag">Git</span>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div style="position:relative;z-index:1">
+      <div class="s-label">Languages</div>
+      <div class="tag-list">
+        <span class="tag">Urdu – Native</span>
+        <span class="tag">English – Fluent</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <div class="main-header">
+      <div class="main-name">Ayesha<br><span>Irshad.</span></div>
+      <div class="main-role">Bachelor of Science in Computer Science · Passionate Coder</div>
+    </div>
+
+    <!-- About -->
+    <div>
+      <div class="sec-label">About Me</div>
+      <p class="about-text">
+        A dedicated and enthusiastic Computer Science student at Air University, Wah Cantt, enrolled since Fall 2024, currently in my 4th Semester with a CGPA of 3.22. Passionate about web and mobile app development, I enjoy turning ideas into working software — from management systems to data-driven tools. I thrive on learning, building, and constantly improving my craft.
+      </p>
+    </div>
+
+    <!-- Education -->
+    <div>
+      <div class="sec-label">Education</div>
+      <div class="edu-grid">
+
+        <div class="edu-card">
+          <div>
+            <div class="edu-degree">BS Computer Science</div>
+            <div class="edu-school">Air University, Wah Cantt Campus</div>
+            <div class="edu-detail">Fall 2024 – Present &nbsp;·&nbsp; 4th Semester</div>
+          </div>
+          <div class="edu-badge">CGPA 3.22</div>
+        </div>
+
+        <div class="edu-card">
+          <div>
+            <div class="edu-degree">FSc (Pre-Engineering)</div>
+            <div class="edu-school">Cantt Public School &amp; College, Officers Colony, Wah Cantt</div>
+            <div class="edu-detail">Completed 2022</div>
+          </div>
+          <div class="edu-badge">1029 / 1100</div>
+        </div>
+
+        <div class="edu-card">
+          <div>
+            <div class="edu-degree">Matriculation (Science)</div>
+            <div class="edu-school">Cantt Public School &amp; College, Officers Colony, Wah Cantt</div>
+            <div class="edu-detail">Completed 2020</div>
+          </div>
+          <div class="edu-badge">1049 / 1100</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div>
+      <div class="sec-label">Projects</div>
+      <div class="proj-grid">
+
+        <div class="proj-card">
+          <div class="proj-header">
+            <div class="proj-title">Bakery Management System</div>
+            <span class="proj-sem">Semester 1</span>
+          </div>
+          <div class="proj-desc">A console-based system to manage bakery operations including product inventory, order placement, and billing. Built as a Programming Fundamentals project.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">C++</span>
+            <span class="proj-tag">OOP Basics</span>
+            <span class="proj-tag">File Handling</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-header">
+            <div class="proj-title">Tourism Website</div>
+            <span class="proj-sem">Semester 1</span>
+          </div>
+          <div class="proj-desc">A static tourism website designed and developed as an AICT Lab project, showcasing travel destinations with structured pages and styled layouts.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">HTML</span>
+            <span class="proj-tag">CSS</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-header">
+            <div class="proj-title">Banking Management System</div>
+            <span class="proj-sem">Semester 2</span>
+          </div>
+          <div class="proj-desc">A full-featured banking system supporting account creation, deposits, withdrawals, and transaction history. Integrated a relational database backend for persistent storage, combining OOP design with SQL.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">C++</span>
+            <span class="proj-tag">Java</span>
+            <span class="proj-tag">OOP</span>
+            <span class="proj-tag">MySQL</span>
+            <span class="proj-tag">Database Design</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-header">
+            <div class="proj-title">DNA Analyzer</div>
+            <span class="proj-sem">Semester 3</span>
+          </div>
+          <div class="proj-desc">A data structures project that processes and analyzes DNA sequences — performing pattern matching, sequence alignment, and nucleotide frequency analysis using efficient DSA techniques.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">C++</span>
+            <span class="proj-tag">Data Structures</span>
+            <span class="proj-tag">String Algorithms</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-header">
+            <div class="proj-title">Password Security Analyzer</div>
+            <span class="proj-sem">Semester 3</span>
+          </div>
+          <div class="proj-desc">An information security tool that evaluates password strength, detects common vulnerabilities, and provides actionable improvement suggestions based on security best practices.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">C++</span>
+            <span class="proj-tag">Information Security</span>
+            <span clas

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Facebook</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --fb-blue: #1877f2;
+      --fb-blue-hover: #e7f3ff;
+      --bg: #f0f2f5;
+      --card: #fff;
+      --border: #dddfe2;
+      --text: #1c1e21;
+      --text-sec: #65676b;
+      --nav-h: 56px;
+      --shadow: 0 1px 2px rgba(0,0,0,.15);
+    }
+    body { font-family: 'Libre Franklin', sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ════════════ NAVBAR ════════════ */
+    .fb-navbar {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--card);
+      box-shadow: 0 1px 0 var(--border);
+      height: var(--nav-h);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 16px;
+      gap: 8px;
+    }
+    .nav-logo { color: var(--fb-blue); font-size: 2.2rem; font-weight: 900; letter-spacing: -1.5px; }
+
+    .nav-center { display: flex; gap: 4px; }
+    .nav-tab {
+      display: flex; align-items: center; justify-content: center;
+      width: 112px; height: 48px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-sec);
+      font-size: 1.4rem;
+      transition: background .15s, color .15s;
+      border: none; background: none;
+      position: relative;
+    }
+    .nav-tab:hover { background: var(--bg); color: var(--fb-blue); }
+    .nav-tab.active { color: var(--fb-blue); }
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 3px;
+      background: var(--fb-blue);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .nav-icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      color: var(--text);
+      transition: background .15s;
+      position: relative;
+    }
+    .nav-icon-btn:hover { background: var(--border); }
+    .badge-dot {
+      position: absolute; top: 2px; right: 2px;
+      width: 10px; height: 10px;
+      background: #e41e3f; border-radius: 50%;
+      border: 2px solid var(--card);
+    }
+    .nav-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: .9rem; cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ════════════ LAYOUT ════════════ */
+    .fb-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr 300px;
+      gap: 0;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding-top: 0;
+      min-height: calc(100vh - var(--nav-h));
+    }
+
+    /* ════════════ LEFT SIDEBAR ════════════ */
+    .left-sidebar {
+      padding: 12px 8px;
+      position: sticky; top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .sidebar-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .9375rem;
+      font-weight: 500;
+      transition: background .15s;
+      text-decoration: none; color: var(--text);
+    }
+    .sidebar-item:hover { background: var(--bg); }
+    .sidebar-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--fb-blue); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .8rem; flex-shrink: 0; }
+    .sidebar-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .icon-friends { background: #0866ff1a; color: var(--fb-blue); }
+    .icon-groups  { background: #0866ff1a; color: var(--fb-blue); }
+    .icon-watch   { background: #f020201a; color: #e41e3f; }
+    .icon-market  { background: #23a4621a; color: #23a462; }
+    .icon-mem     { background: #f5c5191a; color: #f5a500; }
+    .icon-save    { background: #9747ff1a; color: #9747ff; }
+    .sidebar-divider { border: none; border-top: 1px solid var(--border); margin: 8px 12px; }
+    .sidebar-section-title { padding: 8px 12px 4px; font-weight: 700; font-size: .9375rem; color: var(--text); }
+
+    /* ════════════ FEED ════════════ */
+    .feed {
+      padding: 24px 0;
+      max-width: 590px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Stories */
+    .stories-row { display: flex; gap: 10px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .stories-row::-webkit-scrollbar { display: none; }
+    .story-card {
+      flex-shrink: 0;
+      width: 108px; height: 180px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .story-bg {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+    .story-add-btn {
+      background: var(--card);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 12px;
+    }
+    .story-add-circle {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--fb-blue);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.4rem; font-weight: 700;
+      border: 3px solid var(--card);
+      margin-bottom: 8px;
+    }
+    .story-add-label { font-size: .8rem; font-weight: 600; color: var(--text); text-align: center; }
+    .story-user-bg { position: relative; }
+    .story-gradient {
+      width: 100%; height: 100%;
+      display: flex; align-items: flex-end; padding: 8px;
+    }
+    .story-user-avatar {
+      position: absolute; top: 10px; left: 10px;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 3px solid var(--fb-blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700; color: #fff;
+    }
+    .story-name { font-size: .75rem; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); line-height: 1.2; }
+
+    /* Post Box */
+    .post-box {
+      background: var(--card);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .post-input-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .post-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#f09433,#e6683c,#dc2743); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .9rem; flex-shrink: 0; }
+    .post-input-fake {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px 16px;
+      font-size: .9375rem;
+      color: var(--text-sec);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s;
+    }
+    .post-input-fake:hover { background: #e4e6eb; }
+    .post-actions { display: flex; border-top: 1px solid var(--border); padding-top: 4px; }
+    .post-action-btn {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--text-sec);
+      border: none; background: none;
+      transition: background .15s;
+      font-family: inherit;
+    }
+    .post-action-btn:hover { background: var(--bg); }
+
+    /* Cards */
+    .fb-card {
+      background: var(--card);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .card-header-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 0; }
+    .card-user { display: flex; align-items: center; gap: 10px; }
+    .user-avatar-lg {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: .9rem; flex-shrink: 0;
+    }
+    .user-name { font-weight: 700; font-size: .9375rem; color: var(--text); }
+    .user-meta { font-size: .8rem; color: var(--text-sec); }
+    .card-more { background: none; border: none; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--text-sec); }
+    .card-more:hover { background: var(--bg); }
+
+    .card-text { padding: 12px 16px; font-size: .9375rem; line-height: 1.5; }
+    .card-img { width: 100%; display: block; object-fit: cover; background: #e9ebee; }
+    .card-emoji-img { height: 280px; display: flex; align-items: center; justify-content: center; font-size: 6rem; }
+
+    .reaction-summary { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; color: var(--text-sec); font-size: .875rem; }
+    .reactions-icons { display: flex; gap: 2px; }
+    .reaction-icon { font-size: 1rem; }
+
+    .card-actions-row { display: flex; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0 4px; }
+    .card-action {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--text-sec);
+      border: none; background: none;
+      transition: background .15s;
+      font-family: inherit;
+    }
+    .card-action:hover { background: var(--bg); }
+
+    /* ════════════ RIGHT SIDEBAR ════════════ */
+    .right-sidebar {
+      padding: 24px 16px;
+      position: sticky; top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .contacts-title { font-weight: 700; font-size: .9375rem; color: var(--text-sec); margin-bottom: 8px; }
+    .contact-item { display: flex; align-items: center; gap: 12px; padding: 8px 0; cursor: pointer; border-radius: 8px; padding: 6px 8px; }
+    .contact-item:hover { background: var(--bg); }
+    .contact-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .85rem; flex-shrink: 0; position: relative; }
+    .online-dot { width: 10px; height: 10px; background: #31a24c; border-radius: 50%; border: 2px solid var(--card); position: absolute; bottom: 0; right: 0; }
+    .contact-name { font-size: .9375rem; font-weight: 500; }
+
+    .sponsored-title { font-weight: 700; font-size: .9375rem; color: var(--text-sec); margin: 20px 0 8px; }
+    .ad-card { display: flex; gap: 12px; cursor: pointer; padding: 6px 8px; border-radius: 8px; }
+    .ad-card:hover { background: var(--bg); }
+    .ad-thumb { width: 100px; height: 100px; border-radius: 8px; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; flex-shrink: 0; }
+    .ad-info { font-size: .875rem; }
+    .ad-name { font-weight: 700; color: var(--text); }
+    .ad-url { color: var(--text-sec); font-size: .8rem; }
+    .ad-desc { margin-top: 4px; color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 1200px) { .right-sidebar { display: none; } .fb-layout { grid-template-columns: 240px 1fr; } }
+    @media (max-width: 900px) { .left-sidebar { display: none; } .fb-layout { grid-template-columns: 1fr; } .feed { padding: 12px 8px; } }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="fb-navbar">
+  <div class="nav-logo">facebook</div>
+
+  <div class="nav-center">
+    <button class="nav-tab active" title="Home">🏠</button>
+    <button class="nav-tab" title="Friends">👥</button>
+    <button class="nav-tab" title="Watch">▶️</button>
+    <button class="nav-tab" title="Marketplace">🛒</button>
+    <button class="nav-tab" title="Groups">🏘️</button>
+  </div>
+
+  <div class="nav-right">
+    <div class="nav-avatar">JD</div>
+    <button class="nav-icon-btn" title="Menu">⊞</button>
+    <button class="nav-icon-btn" title="Messenger">
+      💬<span class="badge-dot"></span>
+    </button>
+    <button class="nav-icon-btn" title="Notifications">
+      🔔<span class="badge-dot"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ LAYOUT ══ -->
+<div class="fb-layout">
+
+  <!-- ── LEFT SIDEBAR ── -->
+  <aside class="left-sidebar">
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-avatar">JD</div>
+      John Doe
+    </a>
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-icon icon-friends">👥</div>
+      Friends
+    </a>
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-icon icon-groups">🏘️</div>
+      Groups
+    </a>
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-icon icon-watch">▶️</div>
+      Watch
+    </a>
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-icon icon-market">🛒</div>
+      Marketplace
+    </a>
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-icon icon-mem">🕐</div>
+      Memories
+    </a>
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-icon icon-save">🔖</div>
+      Saved
+    </a>
+
+    <hr class="sidebar-divider"/>
+    <div class="sidebar-section-title">Your shortcuts</div>
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-icon" style="background:#e7f3ff; color:var(--fb-blue);">⚽</div>
+      FC Barcelona Fans
+    </a>
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-icon" style="background:#fce8e8; color:#e41e3f;">🎮</div>
+      Gaming Community
+    </a>
+    <a href="#" class="sidebar-item">
+      <div class="sidebar-icon" style="background:#e6f4ea; color:#23a462;">🌿</div>
+      Plant Lovers Club
+    </a>
+  </aside>
+
+  <!-- ── FEED ── -->
+  <main class="feed">
+
+    <!-- Stories -->
+    <div class="stories-row">
+      <!-- Add Story -->
+      <div class="story-card story-add-btn">
+        <div style="flex:1; background: linear-gradient(180deg,#e7f3ff 0%,var(--card) 100%); display:flex; align-items:center; justify-content:center;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#e4e6eb;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">📷</div>
+        </div>
+        <div style="padding: 8px; text-align:center;">
+          <div class="story-add-circle">+</div>
+          <div class="story-add-label">Create Story</div>
+        </div>
+      </div>
+
+      <!-- Story cards -->
+      <div class="story-card story-user-bg">
+        <div class="story-gradient" style="background: linear-gradient(160deg,#667eea,#764ba2);">
+          <div class="story-user-avatar" style="background:#667eea;">SA</div>
+          <span class="story-name">Sara Ali</span>
+        </div>
+      </div>
+      <div class="story-card story-user-bg">
+        <div class="story-gradient" style="background: linear-gradient(160deg,#f7971e,#ffd200);">
+          <div class="story-user-avatar" style="background:#f7971e;">MK</div>
+          <span class="story-name">Mike K.</span>
+        </div>
+      </div>
+      <div class="story-card story-user-bg">
+        <div class="story-gradient" style="background: linear-gradient(160deg,#11998e,#38ef7d);">
+          <div class="story-user-avatar" style="background:#11998e;">PR</div>
+          <span class="story-name">Priya R.</span>
+        </div>
+      </div>
+      <div class="story-card story-user-bg">
+        <div class="story-gradient" style="background: linear-gradient(160deg,#e41e3f,#f7971e);">
+          <div class="story-user-avatar" style="background:#e41e3f;">TJ</div>
+          <span class="story-name">Tom J.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post Box -->
+    <div class="post-box">
+      <div class="post-input-row">
+        <div class="post-avatar">JD</div>
+        <input class="post-input-fake" type="text" placeholder="What's on your mind, John?" readonly/>
+      </div>
+      <div class="post-actions">
+        <button class="post-action-btn">🎥 Live video</button>
+        <button class="post-action-btn">🖼️ Photo/video</button>
+        <button class="post-action-btn">😊 Feeling/activity</button>
+      </div>
+    </div>
+
+    <!-- Post 1 -->
+    <div class="fb-card">
+      <div class="card-header-row">
+        <div class="card-user">
+          <div class="user-avatar-lg" style="background: linear-gradient(135deg,#667eea,#764ba2);">SA</div>
+          <div>
+            <div class="user-name">Sara Ali</div>
+            <div class="user-meta">2 hours ago · 🌐</div>
+          </div>
+        </div>
+        <button class="card-more">···</button>
+      </div>
+      <div class="card-text">Just had the most amazing hike this morning! 🏔️ The view from the top was absolutely breathtaking. Sometimes you need to unplug and enjoy nature. Highly recommend getting out this weekend! 🌿☀️</div>
+      <div class="card-emoji-img">🏔️🌄🌿</div>
+      <div class="reaction-summary">
+        <span><span class="reaction-icon">👍</span><span class="reaction-icon">❤️</span><span class="reaction-icon">😮</span> 142</span>
+        <span>28 comments · 11 shares</span>
+      </div>
+      <div class="card-actions-row">
+        <button class="card-action">👍 Like</button>
+        <button class="card-action">💬 Comment</button>
+        <button class="card-action">↗️ Share</button>
+      </div>
+    </div>
+
+    <!-- Post 2 -->
+    <div class="fb-card">
+      <div class="card-header-row">
+        <div class="card-user">
+          <div class="user-avatar-lg" style="background: linear-gradient(135deg,#f7971e,#ffd200);">MK</div>
+          <div>
+            <div class="user-name">Mike Kowalski</div>
+            <div class="user-meta">5 hours ago · 👥 Friends</div>
+          </div>
+        </div>
+        <button class="card-more">···</button>
+      </div>
+      <div class="card-text">Throwback to last summer's road trip 🚗 Can't believe it's almost been a year. Missing those vibes. Who's down for round two this summer? 🌊🏖️</div>
+      <div class="card-emoji-img" style="background: linear-gradient(135deg,#a8edea,#fed6e3); height: 300px;">🚗🌊🏖️</div>
+      <div class="reaction-summary">
+        <span><span class="reaction-icon">❤️</span><span class="reaction-icon">👍</span><span class="reaction-icon">😂</span> 89</span>
+        <span>15 comments · 4 shares</span>
+      </div>
+      <div class="card-actions-row">
+        <button class="card-action">👍 Like</button>
+        <button class="card-action">💬 Comment</button>
+        <button class="card-action">↗️ Share</button>
+      </div>
+    </div>
+
+    <!-- Post 3 -->
+    <div class="fb-card">
+      <div class="card-header-row">
+        <div class="card-user">
+          <div class="user-avatar-lg" style="background: linear-gradient(135deg,#11998e,#38ef7d);">PR</div>
+          <div>
+            <div class="user-name">Priya Rao</div>
+            <div class="user-meta">Yesterday at 8:24 PM · 🌐</div>
+          </div>
+        </div>
+        <button class="card-more">···</button>
+      </div>
+      <div class="card-text">Made biryani from scratch today for the first time 🍛 It took 3 hours but honestly? WORTH IT. Recipe in the comments for anyone who wants to try!</div>
+      <div class="card-emoji-img" style="background: linear-gradient(135deg,#ffeaa7,#fdcb6e);">🍛🍽️👩‍🍳</div>
+      <div class="reaction-summary">
+        <span><span class="reaction-icon">😋</span><span class="reaction-icon">❤️</span><span class="reaction-icon">👍</span> 234</span>
+        <span>67 comments · 30 shares</span>
+      </div>
+      <div class="card-actions-row">
+        <button class="card-action">👍 Like</button>
+        <button class="card-action">💬 Comment</button>
+        <button class="card-action">↗️ Share</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── RIGHT SIDEBAR ── -->
+  <aside class="right-sidebar">
+    <div class="contacts-title">Contacts</div>
+
+    <div class="contact-item">
+      <div class="contact-avatar" style="background: linear-gradient(135deg,#667eea,#764ba2);">SA<span class="online-dot"></span></div>
+      <span class="contact-name">Sara Ali</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-avatar" style="background: linear-gradient(135deg,#f7971e,#ffd200);">MK<span class="online-dot"></span></div>
+      <span class="contact-name">Mike Kowalski</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-avatar" style="background: linear-gradient(135deg,#11998e,#38ef7d);">PR<span class="online-dot"></span></div>
+      <span class="contact-name">Priya Rao</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-avatar" style="background: linear-gradient(135deg,#e41e3f,#f7971e);">TJ</div>
+      <span class="contact-name">Tom Jenkins</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-avatar" style="background: linear-gradient(135deg,#5f27cd,#341f97);">AL<span class="online-dot"></span></div>
+      <span class="contact-name">Amy Lee</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-avatar" style="background: linear-gradient(135deg,#00b894,#00cec9);">RB</div>
+      <span class="contact-name">Ravi Batra</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-avatar" style="background: linear-gradient(135deg,#fd79a8,#e84393);">NS<span class="online-dot"></span></div>
+      <span class="contact-name">Nina Schäfer</span>
+    </div>
+
+    <div class="sponsored-title">Sponsored</div>
+    <div class="ad-card">
+      <div class="ad-thumb" style="background: linear-gradient(135deg,#a29bfe,#6c5ce7);">☕</div>
+      <div class="ad-info">
+        <div class="ad-name">BlendCo Coffee</div>
+        <div class="ad-url">blendco.com</div>
+        <div class="ad-desc">Premium single-origin coffee delivered to your door.</div>
+      </div>
+    </div>
+    <div class="ad-card" style="margin-top:12px;">
+      <div class="ad-thumb" style="background: linear-gradient(135deg,#55efc4,#00b894);">🎧</div>
+      <div class="ad-info">
+        <div class="ad-name">SoundWave</div>
+        <div class="ad-url">soundwave.io</div>
+        <div class="ad-desc">Noise-cancelling earbuds — 40% off this weekend only.</div>
+      </div>
+    </div>
+  </aside>
+
+</div><!-- /fb-layout -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Tab switching
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Like toggle
+  document.querySelectorAll('.card-action').forEach(btn => {
+    if (btn.textContent.includes('Like')) {
+      btn.addEventListener('click', () => {
+        const liked = btn.dataset.liked;
+        if (liked) {
+          btn.textContent = '👍 Like';
+          btn.style.color = '';
+          delete btn.dataset.liked;
+        } else {
+          btn.textContent = '👍 Liked';
+          btn.style.color = '#1877f2';
+          btn.dataset.liked = '1';
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
